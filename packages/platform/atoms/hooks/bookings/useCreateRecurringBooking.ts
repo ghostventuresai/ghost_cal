@@ -1,10 +1,9 @@
-import { useMutation } from "@tanstack/react-query";
-
 import type { BookingResponse, RecurringBookingCreateBody } from "@calcom/features/bookings/types";
 import { SUCCESS_STATUS } from "@calcom/platform-constants";
-import type { ApiResponse, ApiErrorResponse, ApiSuccessResponse } from "@calcom/platform-types";
-
+import type { ApiErrorResponse, ApiResponse, ApiSuccessResponse } from "@calcom/platform-types";
+import { useMutation } from "@tanstack/react-query";
 import http from "../../lib/http";
+import { normalizeBookingError } from "../../lib/normalizeError";
 
 interface IUseCreateRecurringBooking {
   onSuccess?: (res: ApiSuccessResponse<BookingResponse[]>) => void;
@@ -37,7 +36,7 @@ export const useCreateRecurringBooking = (
       }
     },
     onError: (err) => {
-      onError?.(err);
+      onError?.(normalizeBookingError(err));
     },
   });
   return createRecurringBooking;
