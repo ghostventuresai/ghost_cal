@@ -602,5 +602,4 @@ test.describe("Reschedule for booking with seats", () => {
     await expect(page).toHaveURL(/\/booking\/.*/);
   });
 
-  // @TODO: force 404 when rescheduleUid is not found
 });
